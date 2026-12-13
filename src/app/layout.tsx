@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.jpg?v=2",
         width: 1200,
         height: 630,
         alt: "UMKM Insight Palu — Lihat menu mana yang benar-benar menghasilkan",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "UMKM Insight Palu — Lihat menu mana yang benar-benar menghasilkan",
     description:
       "Analisis penjualan UMKM kuliner Palu: menu terlaris, margin, klasifikasi menu, dan perkiraan 7 hari. Unggah CSV/Excel, data tetap di browser kamu.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.jpg?v=2"],
   },
 };
 
