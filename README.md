@@ -77,6 +77,36 @@ Template dan data contoh ada di folder [`data/`](data/):
 
 Penjelasan lengkap ada di halaman **Metode** pada web.
 
+## Notebook Python (EDA)
+
+Bagian Data Sains project ini ada di
+[`analysis/eda_umkm_insight.ipynb`](analysis/eda_umkm_insight.ipynb) — notebook
+Bahasa Indonesia yang sudah dijalankan penuh (output dan grafiknya tersimpan),
+membaca `data/contoh_penjualan.csv` dengan patokan klasifikasi dan perkiraan
+yang sama persis dengan web. Isinya:
+
+1. Pertanyaan bisnis
+2. Membaca dan membersihkan data (nilai kosong, duplikat, nilai tidak masuk akal)
+3. Ringkasan omzet, porsi, transaksi, dan laba kotor
+4. Tren omzet harian + rata-rata bergerak 7 hari
+5. Pola hari dan jam ramai
+6. Menu terlaris dan margin per menu
+7. Klasifikasi Bintang/Andalan/Teka-teki/Beban + grafik sebaran popularitas vs margin
+8. Perkiraan 7 hari dan uji akurasinya (*backtest* dengan MAPE)
+9. Kesimpulan, rekomendasi berangka, dan keterbatasan
+
+Menjalankan secara lokal:
+
+```bash
+pip install -r analysis/requirements.txt
+jupyter notebook analysis/eda_umkm_insight.ipynb
+```
+
+Atau buka di Google Colab:
+[Open In Colab](https://colab.research.google.com/github/aryaxrya/umkm-insight-palu/blob/main/analysis/eda_umkm_insight.ipynb)
+— lalu unggah file `data/contoh_penjualan.csv` dan sesuaikan `DATA_PATH`
+di notebook dengan lokasi file hasil unggahan.
+
 ## Batasan
 
 - Laba kotor hanya mengurangi modal bahan, belum termasuk sewa, gaji,
@@ -92,6 +122,8 @@ Penjelasan lengkap ada di halaman **Metode** pada web.
 - [Papa Parse](https://www.papaparse.com) untuk membaca CSV di browser
 - [Recharts](https://recharts.org) untuk grafik
 - [Vitest](https://vitest.dev) untuk unit test logika perhitungan
+- [pandas](https://pandas.pydata.org), [NumPy](https://numpy.org), dan
+  [matplotlib](https://matplotlib.org) untuk notebook analisis Python
 
 Semua library di atas open source. Ikon dan logo digambar sendiri sebagai SVG.
 Font memakai font sistem perangkat, tanpa aset berbayar atau watermark.
@@ -122,6 +154,7 @@ src/components/     Header, grafik, animasi angka
 src/lib/analisis.ts Logika parsing, agregasi, klasifikasi, rekomendasi, perkiraan
 src/lib/dataContoh.ts Generator data contoh dummy (deterministik)
 data/               Template CSV dan data contoh CSV
+analysis/           Notebook Python EDA + requirements.txt
 docs/RENCANA.md     Rencana dan status pengembangan
 ```
 

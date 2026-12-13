@@ -19,12 +19,16 @@ penjualan dan menu UMKM kuliner di Palu, sebagai persiapan semester 4
 - [x] Perkiraan 7 hari rata-rata bergerak (syarat data ≥ 14 hari)
 - [x] Unduh template CSV, unduh ringkasan menu CSV, cetak laporan
 - [x] Unit test logika perhitungan, lint, production build
-- [ ] Push ke GitHub dan deploy ke Vercel
+- [x] Push ke GitHub dan deploy ke Vercel
+      (live di https://umkm-insight-palu.vercel.app)
 - [ ] Cek tampilan di HP oleh arya, screenshot untuk README/portofolio
 
 ## Tahap berikutnya
 
-- [ ] Notebook Python EDA (`analysis/eda_umkm_insight.ipynb`) dari data contoh
+- [x] Notebook Python EDA (`analysis/eda_umkm_insight.ipynb`) dari data contoh:
+      pertanyaan bisnis, pembersihan data, tren dan pola hari/jam, klasifikasi
+      menu dengan patokan yang sama seperti web, perkiraan 7 hari + backtest
+      (MAPE), kesimpulan dan keterbatasan. Sudah dijalankan penuh tanpa error.
 - [ ] Unggah file Excel
 - [ ] Bandingkan dua periode penjualan
 - [ ] Simpan riwayat analisis secara lokal di browser
