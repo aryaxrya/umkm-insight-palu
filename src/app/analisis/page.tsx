@@ -11,14 +11,18 @@ import {
   formatTanggal,
   normalisasiBaris,
   perkiraan7Hari,
-  ringkasanMenuCsv,
   type BarisPenjualan,
   type HasilNormalisasi,
 } from "@/lib/analisis";
 import { buatDataContoh } from "@/lib/dataContoh";
+import {
+  bacaFileExcel,
+  buatRingkasanExcel,
+  buatTemplateExcel,
+} from "@/lib/excel";
 
 interface SumberData {
-  jenis: "contoh" | "csv";
+  jenis: "contoh" | "unggahan";
   nama: string;
   baris: BarisPenjualan[];
   normalisasi: HasilNormalisasi | null;
@@ -59,37 +63,53 @@ export default function HalamanAnalisis() {
     [sumber.baris, ringkasan],
   );
 
-  function tanganiFile(file: File) {
+  function prosesBarisMentah(
+    mentah: Record<string, unknown>[],
+    namaFile: string,
+  ) {
+    setSedangMembaca(false);
+    const normalisasi = normalisasiBaris(mentah);
+    const kolomIntiHilang = normalisasi.kolomHilang.filter(
+      (k) => k !== "harga_modal",
+    );
+    if (kolomIntiHilang.length > 0) {
+      setPesanGalat(
+        `Kolom wajib belum ada di file: ${kolomIntiHilang.join(", ")}. Unduh template Excel di bawah lalu sesuaikan nama kolomnya.`,
+      );
+      return;
+    }
+    if (normalisasi.baris.length === 0) {
+      setPesanGalat(
+        "Tidak ada baris penjualan yang bisa dibaca dari file ini. Periksa kembali format tanggal, jumlah, dan harga jualnya.",
+      );
+      return;
+    }
+    setSumber({
+      jenis: "unggahan",
+      nama: namaFile,
+      baris: normalisasi.baris,
+      normalisasi,
+    });
+  }
+
+  async function tanganiFile(file: File) {
     setSedangMembaca(true);
     setPesanGalat(null);
+    if (/\.xlsx$/i.test(file.name)) {
+      try {
+        prosesBarisMentah(await bacaFileExcel(file), file.name);
+      } catch {
+        setSedangMembaca(false);
+        setPesanGalat(
+          "File Excel gagal dibaca. Pastikan file-nya .xlsx yang valid, misalnya template hasil unduhan dari halaman ini.",
+        );
+      }
+      return;
+    }
     Papa.parse<Record<string, unknown>>(file, {
       header: true,
       skipEmptyLines: false,
-      complete: (hasil) => {
-        setSedangMembaca(false);
-        const normalisasi = normalisasiBaris(hasil.data);
-        const kolomIntiHilang = normalisasi.kolomHilang.filter(
-          (k) => k !== "harga_modal",
-        );
-        if (kolomIntiHilang.length > 0) {
-          setPesanGalat(
-            `Kolom wajib belum ada di CSV: ${kolomIntiHilang.join(", ")}. Unduh template di bawah lalu sesuaikan nama kolomnya.`,
-          );
-          return;
-        }
-        if (normalisasi.baris.length === 0) {
-          setPesanGalat(
-            "Tidak ada baris penjualan yang bisa dibaca dari file ini. Periksa kembali format tanggal, jumlah, dan harga jualnya.",
-          );
-          return;
-        }
-        setSumber({
-          jenis: "csv",
-          nama: file.name,
-          baris: normalisasi.baris,
-          normalisasi,
-        });
-      },
+      complete: (hasil) => prosesBarisMentah(hasil.data, file.name),
       error: (galat) => {
         setSedangMembaca(false);
         setPesanGalat(`File gagal dibaca: ${galat.message}`);
@@ -97,17 +117,25 @@ export default function HalamanAnalisis() {
     });
   }
 
-  function unduhRingkasan() {
-    if (!ringkasan) return;
-    const blob = new Blob([ringkasanMenuCsv(ringkasan)], {
-      type: "text/csv;charset=utf-8",
-    });
+  function unduhBlob(blob: Blob, namaFile: string) {
     const url = URL.createObjectURL(blob);
     const tautan = document.createElement("a");
     tautan.href = url;
-    tautan.download = "ringkasan-menu-umkm-insight-palu.csv";
+    tautan.download = namaFile;
     tautan.click();
     URL.revokeObjectURL(url);
+  }
+
+  async function unduhTemplate() {
+    unduhBlob(await buatTemplateExcel(), "template-penjualan-umkm-insight-palu.xlsx");
+  }
+
+  async function unduhRingkasan() {
+    if (!ringkasan) return;
+    unduhBlob(
+      await buatRingkasanExcel(ringkasan),
+      "ringkasan-menu-umkm-insight-palu.xlsx",
+    );
   }
 
   const kartuRingkasan = ringkasan
@@ -168,7 +196,7 @@ export default function HalamanAnalisis() {
         Analisis penjualan
       </h1>
       <p className="mt-2 max-w-2xl text-tinta-lembut">
-        Mulai dengan data contoh, atau unggah CSV penjualanmu sendiri. Semua
+        Mulai dengan data contoh, atau unggah file CSV/Excel penjualanmu sendiri. Semua
         perhitungan terjadi di browser ini; file tidak dikirim ke mana pun.
       </p>
 
@@ -238,14 +266,14 @@ export default function HalamanAnalisis() {
             disabled={sedangMembaca}
             className="tombol rounded-full bg-terracotta px-6 py-3 font-bold text-white shadow-sm hover:bg-terracotta-gelap disabled:opacity-60"
           >
-            {sedangMembaca ? "Membaca file…" : "Unggah CSV penjualan"}
+            {sedangMembaca ? "Membaca file…" : "Unggah CSV / Excel penjualan"}
           </button>
           <input
             ref={inputFile}
             type="file"
-            accept=".csv,text/csv"
+            accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             className="sr-only"
-            aria-label="Pilih file CSV penjualan"
+            aria-label="Pilih file CSV atau Excel penjualan"
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (file) tanganiFile(file);
@@ -262,21 +290,23 @@ export default function HalamanAnalisis() {
           >
             Pakai data contoh
           </button>
-          <a
-            href="/template_penjualan.csv"
-            download
+          <button
+            type="button"
+            onClick={unduhTemplate}
             className="tombol rounded-full border border-garis bg-krem px-6 py-3 text-center font-bold text-tinta hover:bg-krem-gelap"
           >
-            Unduh template CSV
-          </a>
+            Unduh template Excel
+          </button>
         </div>
         <p className="mt-3 text-sm text-tinta-lembut">
           Kolom wajib: <code>tanggal</code>, <code>menu</code>,{" "}
           <code>jumlah</code>, <code>harga_jual</code>, <code>harga_modal</code>
           . Kolom pilihan: <code>jam</code>, <code>kategori</code>,{" "}
-          <code>transaksi_id</code>. Pemisah koma atau titik koma sama-sama
-          diterima; tanggal boleh <code>2026-12-01</code> atau{" "}
-          <code>01/12/2026</code>; harga boleh ditulis <code>Rp18.000</code>.
+          <code>transaksi_id</code>. Template Excel di atas sudah terformat
+          rapi dan bisa langsung diunggah kembali setelah diisi. Untuk CSV,
+          pemisah koma atau titik koma sama-sama diterima; tanggal boleh{" "}
+          <code>2026-12-01</code> atau <code>01/12/2026</code>; harga boleh
+          ditulis <code>Rp18.000</code>.
         </p>
       </section>
 
@@ -288,12 +318,12 @@ export default function HalamanAnalisis() {
               {kartuRingkasan.map((kartu) => (
                 <article
                   key={kartu.label}
-                  className="kartu-cetak rounded-3xl border border-garis bg-kartu p-4 shadow-sm sm:p-5"
+                  className="kartu-cetak min-w-0 rounded-3xl border border-garis bg-kartu p-4 shadow-sm sm:p-5"
                 >
                   <h3 className="text-xs font-bold tracking-wide text-tinta-lembut uppercase">
                     {kartu.label}
                   </h3>
-                  <p className="font-display mt-1 text-2xl font-bold text-hijau sm:text-3xl">
+                  <p className="angka-besar font-display mt-1 font-bold text-hijau">
                     {kartu.nilai}
                   </p>
                   <p className="mt-1 text-xs text-tinta-lembut sm:text-sm">
@@ -329,7 +359,7 @@ export default function HalamanAnalisis() {
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-garis text-tinta-lembut">
-                    <th scope="col" className="py-2 pr-3 font-semibold">Menu</th>
+                    <th scope="col" className="kolom-beku py-2 pr-3 font-semibold">Menu</th>
                     <th scope="col" className="py-2 pr-3 font-semibold">Porsi</th>
                     <th scope="col" className="py-2 pr-3 font-semibold">Pangsa</th>
                     <th scope="col" className="py-2 pr-3 font-semibold">Omzet</th>
@@ -342,7 +372,7 @@ export default function HalamanAnalisis() {
                 <tbody>
                   {ringkasan.menu.map((m) => (
                     <tr key={m.menu} className="border-b border-garis/60">
-                      <th scope="row" className="py-2.5 pr-3 font-semibold">
+                      <th scope="row" className="kolom-beku py-2.5 pr-3 font-semibold">
                         {m.menu}
                         {m.kategori && (
                           <span className="block text-xs font-normal text-tinta-lembut">
@@ -385,7 +415,7 @@ export default function HalamanAnalisis() {
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             <section
               aria-label="Rekomendasi"
-              className="kartu-cetak rounded-3xl border border-garis bg-kartu p-4 shadow-sm sm:p-5"
+              className="kartu-cetak min-w-0 rounded-3xl border border-garis bg-kartu p-4 shadow-sm sm:p-5"
             >
               <h2 className="font-display text-xl font-bold text-hijau">
                 Rekomendasi
@@ -406,7 +436,7 @@ export default function HalamanAnalisis() {
 
             <section
               aria-label="Perkiraan 7 hari"
-              className="kartu-cetak rounded-3xl border border-garis bg-kartu p-4 shadow-sm sm:p-5"
+              className="kartu-cetak min-w-0 rounded-3xl border border-garis bg-kartu p-4 shadow-sm sm:p-5"
             >
               <h2 className="font-display text-xl font-bold text-hijau">
                 Perkiraan 7 hari ke depan
@@ -420,19 +450,19 @@ export default function HalamanAnalisis() {
                     cuaca, acara, hari libur, dan promosi bisa mengubahnya.
                   </p>
                   <dl className="mt-4 grid grid-cols-2 gap-3 text-center">
-                    <div className="rounded-2xl bg-krem px-3 py-4">
+                    <div className="min-w-0 rounded-2xl bg-krem px-3 py-4">
                       <dt className="text-xs font-semibold text-tinta-lembut">
                         Perkiraan porsi
                       </dt>
-                      <dd className="font-display mt-1 text-2xl font-bold text-hijau">
+                      <dd className="angka-besar font-display mt-1 font-bold text-hijau">
                         {formatAngka(perkiraan.perkiraanPorsi7Hari)}
                       </dd>
                     </div>
-                    <div className="rounded-2xl bg-krem px-3 py-4">
+                    <div className="min-w-0 rounded-2xl bg-krem px-3 py-4">
                       <dt className="text-xs font-semibold text-tinta-lembut">
                         Perkiraan omzet
                       </dt>
-                      <dd className="font-display mt-1 text-2xl font-bold text-hijau">
+                      <dd className="angka-besar font-display mt-1 font-bold text-hijau">
                         {formatRupiah(perkiraan.perkiraanOmzet7Hari)}
                       </dd>
                     </div>
@@ -469,7 +499,7 @@ export default function HalamanAnalisis() {
               onClick={unduhRingkasan}
               className="tombol rounded-full bg-hijau px-6 py-3 font-bold text-krem shadow-sm hover:bg-hijau-terang"
             >
-              Unduh ringkasan menu (CSV)
+              Unduh ringkasan menu (Excel)
             </button>
             <button
               type="button"

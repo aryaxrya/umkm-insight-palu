@@ -99,6 +99,28 @@ body {
   transform: translateY(0) scale(0.98);
 }
 
+/* Angka besar pada kartu ringkasan/perkiraan: menyusut mengikuti lebar
+   layar supaya tidak meluber dari kartunya di HP sempit (360px). */
+.angka-besar {
+  font-size: clamp(1rem, 4.6vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Kolom pertama tabel klasifikasi menu dibekukan saat tabel digeser
+   horizontal di HP, dengan latar solid dan bayangan pemisah. */
+.kolom-beku {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background: var(--color-kartu);
+  box-shadow: 10px 0 10px -10px rgba(43, 33, 24, 0.35);
+}
+thead .kolom-beku {
+  z-index: 20;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

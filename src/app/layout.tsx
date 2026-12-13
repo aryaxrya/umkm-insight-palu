@@ -4,9 +4,25 @@ import Header from "@/components/Header";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://umkm-insight-palu.vercel.app"),
   title: "UMKM Insight Palu — Lihat menu mana yang benar-benar menghasilkan",
   description:
-    "Web analisis penjualan untuk UMKM kuliner di Palu. Unggah CSV penjualan, lihat menu terlaris, margin, klasifikasi Bintang/Andalan/Teka-teki/Beban, dan rekomendasi sederhana. Data diproses di browser, tidak dikirim ke server.",
+    "Web analisis penjualan untuk UMKM kuliner di Palu. Unggah CSV atau Excel penjualan, lihat menu terlaris, margin, klasifikasi Bintang/Andalan/Teka-teki/Beban, dan rekomendasi sederhana. Data diproses di browser, tidak dikirim ke server.",
+  openGraph: {
+    title: "UMKM Insight Palu — Lihat menu mana yang benar-benar menghasilkan",
+    description:
+      "Analisis penjualan UMKM kuliner Palu: menu terlaris, margin, klasifikasi menu, dan perkiraan 7 hari. Unggah CSV/Excel, data tetap di browser kamu.",
+    url: "https://umkm-insight-palu.vercel.app",
+    siteName: "UMKM Insight Palu",
+    locale: "id_ID",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "UMKM Insight Palu — Lihat menu mana yang benar-benar menghasilkan",
+    description:
+      "Analisis penjualan UMKM kuliner Palu: menu terlaris, margin, klasifikasi menu, dan perkiraan 7 hari. Unggah CSV/Excel, data tetap di browser kamu.",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -21,14 +37,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               UMKM Insight Palu
             </p>
             <p className="mt-1 max-w-2xl">
-              Project portofolio Aryadana Agung Karama untuk UMKM kuliner di
-              Palu. File CSV yang kamu unggah diproses langsung di browser dan
-              tidak dikirim ke server. Data contoh di situs ini adalah data
-              dummy, bukan data UMKM asli.
+              Web analisis penjualan untuk UMKM kuliner di Palu. File yang
+              kamu unggah diproses langsung di browser dan tidak dikirim ke
+              server. Data contoh di situs ini adalah data dummy, bukan data
+              UMKM asli.
             </p>
             <p className="mt-3">
-              Dibangun dengan Next.js, Papa Parse, dan Recharts (open source).
-              Kode berlisensi MIT.
+              Dibangun dengan Next.js, Papa Parse, ExcelJS, dan Recharts.
             </p>
           </div>
         </footer>

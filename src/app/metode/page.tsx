@@ -51,10 +51,10 @@ const BAGIAN = [
     ],
   },
   {
-    judul: "Pembacaan CSV dan privasi",
+    judul: "Pembacaan file dan privasi",
     isi: [
-      "File CSV dibaca dengan Papa Parse langsung di browser. Tidak ada file yang dikirim ke server, tidak ada database, dan tidak ada login.",
-      "Pemisah koma dan titik koma diterima. Tanggal boleh YYYY-MM-DD atau DD/MM/YYYY. Harga boleh ditulis 18000, 18.000, atau Rp18.000.",
+      "File CSV dibaca dengan Papa Parse dan file Excel (.xlsx) dibaca dengan ExcelJS, semuanya langsung di browser. Tidak ada file yang dikirim ke server, tidak ada database, dan tidak ada login.",
+      "Template Excel dari halaman Analisis sudah terformat dan bisa langsung diunggah kembali setelah diisi. Untuk CSV, pemisah koma dan titik koma diterima. Tanggal boleh YYYY-MM-DD atau DD/MM/YYYY. Harga boleh ditulis 18000, 18.000, atau Rp18.000.",
       "Baris yang tidak terbaca dihitung dan dicontohkan pesannya, lalu tidak ikut dihitung. Baris kosong penuh diabaikan.",
     ],
   },

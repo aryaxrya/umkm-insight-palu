@@ -70,7 +70,7 @@ export default function Beranda() {
                 href="/analisis#unggah"
                 className="tombol rounded-full border-2 border-hijau bg-kartu px-6 py-3.5 text-center font-bold text-hijau hover:bg-krem-gelap"
               >
-                Analisis CSV saya
+                Analisis penjualan saya
               </Link>
             </div>
             <p className="mt-4 flex items-start gap-2 text-sm text-tinta-lembut">
@@ -87,7 +87,7 @@ export default function Beranda() {
                 <rect x="4" y="10" width="16" height="10" rx="2" />
                 <path d="M8 10V7a4 4 0 0 1 8 0v3" />
               </svg>
-              File CSV diproses langsung di browser kamu. Tidak diunggah,
+              File CSV/Excel diproses langsung di browser kamu. Tidak diunggah,
               tidak disimpan di server, tanpa login.
             </p>
           </div>
@@ -221,7 +221,7 @@ export default function Beranda() {
           {[
             {
               judul: "1. Siapkan catatan penjualan",
-              isi: "Unduh template CSV, isi tanggal, menu, jumlah, harga jual, dan modal bahan per porsi. Belum punya data? Pakai data contoh dulu.",
+              isi: "Unduh template Excel yang sudah terformat rapi, isi tanggal, menu, jumlah, harga jual, dan modal bahan per porsi, lalu unggah kembali file-nya. Belum punya data? Pakai data contoh dulu.",
             },
             {
               judul: "2. Unggah, data tetap di browser",
@@ -249,7 +249,7 @@ export default function Beranda() {
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-krem/85">
             Lihat dulu bentuk hasilnya dengan warung fiktif selama 90 hari,
-            baru ganti dengan CSV penjualanmu sendiri.
+            baru ganti dengan catatan penjualanmu sendiri (CSV atau Excel).
           </p>
           <Link
             href="/analisis"

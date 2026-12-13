@@ -3,7 +3,7 @@
 **Lihat menu mana yang benar-benar menghasilkan.**
 
 Web analisis penjualan untuk UMKM kuliner di Palu — warung makan, kedai kopi,
-dan rumah makan kecil. Unggah catatan penjualan dalam bentuk CSV, lalu lihat
+dan rumah makan kecil. Unggah catatan penjualan dalam bentuk CSV atau Excel, lalu lihat
 menu terlaris, margin tiap menu, jam paling ramai, klasifikasi menu
 (Bintang / Andalan / Teka-teki / Beban), rekomendasi sederhana, dan perkiraan
 kebutuhan 7 hari ke depan.
@@ -16,20 +16,23 @@ Pemrograman Web, Kewirausahaan, dan Sistem Pendukung Cerdas.
 
 1. Buka halaman **Analisis**. Data contoh (dummy) langsung ditampilkan supaya
    kamu bisa melihat bentuk hasilnya.
-2. Untuk memakai data sendiri, unduh **template CSV** dari halaman Analisis,
-   isi dengan catatan penjualanmu, lalu unggah file-nya.
+2. Untuk memakai data sendiri, unduh **template Excel** dari halaman
+   Analisis — sudah terformat rapi (header berwarna, lebar kolom pas, kolom
+   dibekukan, ada sheet *Cara Mengisi*). Isi dengan catatan penjualanmu,
+   lalu unggah kembali file `.xlsx`-nya. File CSV juga tetap diterima.
 3. Baca ringkasan, grafik, klasifikasi menu, dan rekomendasinya.
-4. Unduh ringkasan menu sebagai CSV atau cetak laporannya.
+4. Unduh ringkasan menu sebagai Excel (`.xlsx`) terformat atau cetak laporannya.
 
 Tidak perlu daftar atau login.
 
 ## Privasi
 
-File CSV dibaca dan dihitung **langsung di browser** dengan Papa Parse.
+File CSV dibaca dengan Papa Parse dan file Excel dengan ExcelJS, semuanya
+dihitung **langsung di browser**.
 Tidak ada file yang dikirim ke server, tidak ada database, dan tidak ada
 backend. Menutup tab berarti data hilang dari halaman.
 
-## Format CSV
+## Format file penjualan (CSV / Excel)
 
 Kolom wajib:
 
@@ -56,7 +59,7 @@ Catatan pembacaan data:
 
 Template dan data contoh ada di folder [`data/`](data/):
 
-- `data/template_penjualan.csv` — template kosong berisi 3 baris contoh format.
+- `data/template_penjualan.csv` — versi CSV dari template, berisi 3 baris contoh format. Tombol unduh di web menghasilkan versi Excel terformat.
 - `data/contoh_penjualan.csv` — data contoh **dummy** 90 hari dari warung
   fiktif di Palu (bukan data UMKM asli), dibangkitkan deterministik oleh
   `src/lib/dataContoh.ts`. Jalankan `npm run generate-data` untuk membuat
@@ -120,6 +123,7 @@ di notebook dengan lokasi file hasil unggahan.
 - [Next.js](https://nextjs.org) + TypeScript
 - [Tailwind CSS](https://tailwindcss.com)
 - [Papa Parse](https://www.papaparse.com) untuk membaca CSV di browser
+- [ExcelJS](https://github.com/exceljs/exceljs) untuk membuat dan membaca file Excel terformat di browser
 - [Recharts](https://recharts.org) untuk grafik
 - [Vitest](https://vitest.dev) untuk unit test logika perhitungan
 - [pandas](https://pandas.pydata.org), [NumPy](https://numpy.org), dan
@@ -152,6 +156,7 @@ npm run generate-data   # buat ulang data contoh CSV
 src/app/            Halaman Beranda (/), Analisis (/analisis), Metode (/metode)
 src/components/     Header, grafik, animasi angka
 src/lib/analisis.ts Logika parsing, agregasi, klasifikasi, rekomendasi, perkiraan
+src/lib/excel.ts    Template & ringkasan Excel terformat + pembaca .xlsx
 src/lib/dataContoh.ts Generator data contoh dummy (deterministik)
 data/               Template CSV dan data contoh CSV
 analysis/           Notebook Python EDA + requirements.txt
