@@ -8,10 +8,6 @@ menu terlaris, margin tiap menu, jam paling ramai, klasifikasi menu
 (Bintang / Andalan / Teka-teki / Beban), rekomendasi sederhana, dan perkiraan
 kebutuhan 7 hari ke depan.
 
-Project portofolio Aryadana Agung Karama, mahasiswa S1 Sistem Informasi
-Universitas Tadulako, sebagai persiapan mata kuliah semester 4: Data Sains,
-Pemrograman Web, Kewirausahaan, dan Sistem Pendukung Cerdas.
-
 ## Cara pakai
 
 1. Buka halaman **Analisis**. Data contoh (dummy) langsung ditampilkan supaya

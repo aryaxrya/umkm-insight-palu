@@ -16,12 +16,21 @@ export const metadata: Metadata = {
     siteName: "UMKM Insight Palu",
     locale: "id_ID",
     type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "UMKM Insight Palu — Lihat menu mana yang benar-benar menghasilkan",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "UMKM Insight Palu — Lihat menu mana yang benar-benar menghasilkan",
     description:
       "Analisis penjualan UMKM kuliner Palu: menu terlaris, margin, klasifikasi menu, dan perkiraan 7 hari. Unggah CSV/Excel, data tetap di browser kamu.",
+    images: ["/og-image.jpg"],
   },
 };
 
