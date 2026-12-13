@@ -1,0 +1,4 @@
+tanggal,jam,menu,kategori,jumlah,harga_jual,harga_modal,transaksi_id
+2026-12-01,12:30,Ayam Geprek,Makanan,2,18000,10500,TRX-001
+2026-12-01,12:30,Es Teh,Minuman,2,5000,1800,TRX-001
+2026-12-01,19:15,Nasi Kuning,Makanan,1,15000,8500,TRX-002

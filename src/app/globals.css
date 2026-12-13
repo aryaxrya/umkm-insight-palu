@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-krem: #fff8ee;
+  --color-krem-gelap: #f7ecd9;
+  --color-kartu: #fffdf8;
+  --color-tinta: #2b2118;
+  --color-tinta-lembut: #6f5d4c;
+  --color-terracotta: #c4502b;
+  --color-terracotta-gelap: #a03e20;
+  --color-hijau: #1e4d3b;
+  --color-hijau-terang: #2e7d5b;
+  --color-kunyit: #e3a72f;
+  --color-garis: #eadbc8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-krem);
+  color: var(--color-tinta);
+  font-family:
+    ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+::selection {
+  background: var(--color-kunyit);
+  color: var(--color-tinta);
+}
+
+/* Mask reveal judul beranda: kata naik dari balik garis, sekali saat muat. */
+.mask-baris {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mask-isi {
+  display: block;
+  transform: translateY(110%);
+  animation: mask-naik 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.mask-isi-2 {
+  animation-delay: 0.15s;
+}
+@keyframes mask-naik {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Highlighter wipe pada kata kunci. */
+.stabilo {
+  background-image: linear-gradient(
+    to top,
+    rgba(227, 167, 47, 0.45) 0%,
+    rgba(227, 167, 47, 0.45) 42%,
+    transparent 42%
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  animation: stabilo-usap 0.8s ease-out 0.7s forwards;
+}
+@keyframes stabilo-usap {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* Kartu dan tombol: hover lift halus, tekan terasa. */
+.kartu-lift {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.kartu-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(43, 33, 24, 0.12);
+}
+.tombol {
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.tombol:hover {
+  transform: translateY(-2px);
+}
+.tombol:active {
+  transform: translateY(0) scale(0.98);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+label:focus-visible {
+  outline: 3px solid var(--color-kunyit);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mask-isi,
+  .stabilo {
+    animation: none;
+    transform: none;
+    background-size: 100% 100%;
+  }
+  .kartu-lift,
+  .tombol {
+    transition: none;
+  }
+  .kartu-lift:hover,
+  .tombol:hover {
+    transform: none;
+  }
+}
+
+/* Cetak laporan: hanya isi dashboard, tanpa header/footer/tombol. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .kartu-cetak {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    break-inside: avoid;
+  }
+}

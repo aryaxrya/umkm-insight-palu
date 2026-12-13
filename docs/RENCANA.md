@@ -1,0 +1,40 @@
+# Rencana UMKM Insight Palu
+
+Project portofolio Aryadana Agung Karama setelah SultengSiaga, dipilih dan
+disetujui untuk mulai dibangun pada 13 Desember 2026. Fokus: analisis
+penjualan dan menu UMKM kuliner di Palu, sebagai persiapan semester 4
+(Data Sains, Pemrograman Web, Kewirausahaan, Sistem Pendukung Cerdas).
+
+## MVP (tahap pertama)
+
+- [x] Halaman Beranda, Analisis, Metode (Bahasa Indonesia, responsif)
+- [x] Data contoh dummy deterministik 90 hari, 12 menu, empat kelompok menu
+      muncul (Bintang/Andalan/Teka-teki/Beban)
+- [x] Analisis CSV di browser (Papa Parse), tanpa login/backend/database
+- [x] Validasi baris: baris bermasalah dilaporkan, tidak dibuang diam-diam
+- [x] Dashboard ringkasan + grafik (tren omzet, menu terlaris, per hari,
+      per jam, scatter popularitas vs margin)
+- [x] Klasifikasi menu dengan patokan transparan dari data sendiri
+- [x] Rekomendasi rule-based dengan angka pendukung
+- [x] Perkiraan 7 hari rata-rata bergerak (syarat data ≥ 14 hari)
+- [x] Unduh template CSV, unduh ringkasan menu CSV, cetak laporan
+- [x] Unit test logika perhitungan, lint, production build
+- [ ] Push ke GitHub dan deploy ke Vercel
+- [ ] Cek tampilan di HP oleh arya, screenshot untuk README/portofolio
+
+## Tahap berikutnya
+
+- [ ] Notebook Python EDA (`analysis/eda_umkm_insight.ipynb`) dari data contoh
+- [ ] Unggah file Excel
+- [ ] Bandingkan dua periode penjualan
+- [ ] Simpan riwayat analisis secara lokal di browser
+- [ ] Kalkulator HPP dari rincian bahan
+- [ ] Uji coba dengan satu UMKM kuliner nyata di Palu
+
+## Batasan yang dikunci
+
+- Bukan aplikasi kasir/POS, bukan stok marketplace, bukan akuntansi.
+- Tanpa login dan database pada MVP; CSV tidak meninggalkan browser.
+- Data contoh selalu dilabeli dummy, bukan data UMKM asli.
+- Rekomendasi dan perkiraan tidak dijanjikan pasti benar.
+- Semua library, ikon, dan font open source atau buatan sendiri; lisensi MIT.
