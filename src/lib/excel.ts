@@ -27,8 +27,8 @@ const WARNA = {
 const WARNA_KELOMPOK: Record<KelompokMenu, { isi: string; teks: string }> = {
   Bintang: { isi: "FF1E4D3B", teks: "FFFFF8EE" },
   Andalan: { isi: "FFE3A72F", teks: "FF2B2118" },
-  "Teka-teki": { isi: "FFE07B39", teks: "FFFFFFFF" },
-  Beban: { isi: "FFF3C6C6", teks: "FF7A1F1F" },
+  "Teka-teki": { isi: "FFC4502B", teks: "FFFFFFFF" },
+  Beban: { isi: "FF776855", teks: "FFFFFFFF" },
 };
 
 const FORMAT_RUPIAH = '"Rp"#,##0';

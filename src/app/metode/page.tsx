@@ -72,7 +72,7 @@ const BAGIAN = [
 export default function HalamanMetode() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:py-12">
-      <h1 className="font-display text-3xl font-bold text-hijau sm:text-4xl">
+      <h1 className="font-display text-3xl font-semibold text-hijau sm:text-4xl">
         Metode
       </h1>
       <p className="mt-2 text-lg text-tinta-lembut">
@@ -80,16 +80,13 @@ export default function HalamanMetode() {
         dijelaskan di sini, supaya bisa kamu periksa dan jelaskan ulang.
       </p>
 
-      <div className="mt-8 space-y-4">
+      <div className="mt-6 divide-y divide-garis border-y border-garis">
         {BAGIAN.map((bagian) => (
-          <section
-            key={bagian.judul}
-            className="kartu-cetak rounded-3xl border border-garis bg-kartu p-5 shadow-sm sm:p-6"
-          >
-            <h2 className="font-display text-xl font-bold text-terracotta">
+          <section key={bagian.judul} className="kartu-cetak py-6">
+            <h2 className="font-display text-xl font-semibold text-hijau">
               {bagian.judul}
             </h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-tinta-lembut">
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-tinta-lembut marker:text-kunyit">
               {bagian.isi.map((kalimat) => (
                 <li key={kalimat}>{kalimat}</li>
               ))}
@@ -98,13 +95,13 @@ export default function HalamanMetode() {
         ))}
       </div>
 
-      <div className="no-print mt-8 rounded-3xl bg-hijau px-6 py-7 text-center text-krem">
-        <h2 className="font-display text-2xl font-bold">
-          Sudah paham caranya? Coba datanya.
+      <div className="no-print mt-10 flex flex-col gap-5 rounded-2xl bg-hijau px-6 py-7 text-krem sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="font-display text-2xl font-semibold">
+          Sudah paham caranya? Coba datanya
         </h2>
         <Link
           href="/analisis"
-          className="tombol mt-5 inline-block rounded-full bg-kunyit px-7 py-3.5 font-bold text-tinta shadow-md"
+          className="tombol shrink-0 rounded-lg bg-kunyit px-7 py-3.5 text-center font-semibold text-tinta hover:bg-[#d19a26]"
         >
           Buka halaman Analisis
         </Link>

@@ -11,6 +11,7 @@
   --color-hijau: #1e4d3b;
   --color-hijau-terang: #2e7d5b;
   --color-kunyit: #e3a72f;
+  --color-abu: #776855;
   --color-garis: #eadbc8;
 }
 
@@ -36,28 +37,18 @@ body {
   color: var(--color-tinta);
 }
 
-/* Mask reveal judul beranda: kata naik dari balik garis, sekali saat muat. */
-.mask-baris {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-}
-.mask-isi {
-  display: block;
-  transform: translateY(110%);
-  animation: mask-naik 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.mask-isi-2 {
-  animation-delay: 0.15s;
-}
-@keyframes mask-naik {
-  to {
-    transform: translateY(0);
-  }
+/* Nama kolom/file di dalam teks: mono kecil di atas krem gelap. */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--color-krem-gelap);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  color: var(--color-tinta);
 }
 
-/* Highlighter wipe pada kata kunci. */
+/* Signature: stabilo kunyit menyapu kata kunci judul, sekali saat muat —
+   seperti menandai baris penting di buku catatan penjualan. */
 .stabilo {
   background-image: linear-gradient(
     to top,
@@ -67,7 +58,7 @@ body {
   );
   background-repeat: no-repeat;
   background-size: 0% 100%;
-  animation: stabilo-usap 0.8s ease-out 0.7s forwards;
+  animation: stabilo-usap 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
 }
 @keyframes stabilo-usap {
   to {
@@ -75,28 +66,25 @@ body {
   }
 }
 
-/* Kartu dan tombol: hover lift halus, tekan terasa. */
-.kartu-lift {
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+/* Garis titik-titik daftar menu: menghubungkan nama menu ke label
+   kelompoknya, seperti papan menu warung. */
+.garis-menu {
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted var(--color-garis);
+  transform: translateY(-0.3em);
 }
-.kartu-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(43, 33, 24, 0.12);
-}
+
+/* Tombol: hover hanya ganti warna, tekan menyusut sedikit. */
 .tombol {
   transition:
-    transform 0.15s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.tombol:hover {
-  transform: translateY(-2px);
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.12s ease;
 }
 .tombol:active {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.98);
 }
 
 /* Angka besar pada kartu ringkasan/perkiraan: menyusut mengikuti lebar
@@ -106,6 +94,7 @@ body {
   line-height: 1.2;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Kolom pertama tabel klasifikasi menu dibekukan saat tabel digeser
@@ -125,7 +114,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 label:focus-visible {
-  outline: 3px solid var(--color-kunyit);
+  outline: 2px solid var(--color-hijau);
   outline-offset: 2px;
 }
 
@@ -133,18 +122,14 @@ label:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  .mask-isi,
   .stabilo {
     animation: none;
-    transform: none;
     background-size: 100% 100%;
   }
-  .kartu-lift,
   .tombol {
     transition: none;
   }
-  .kartu-lift:hover,
-  .tombol:hover {
+  .tombol:active {
     transform: none;
   }
 }

@@ -10,8 +10,8 @@ export const contentType = "image/png";
 const KELOMPOK = [
   { nama: "Bintang", arti: "Laris + margin tinggi", latar: "#1e4d3b", teks: "#fff8ee", lebar: 300 },
   { nama: "Andalan", arti: "Laris, margin tipis", latar: "#e3a72f", teks: "#2b2118", lebar: 252 },
-  { nama: "Teka-teki", arti: "Margin tinggi, kurang laris", latar: "#e07b39", teks: "#ffffff", lebar: 186 },
-  { nama: "Beban", arti: "Kurang laris, margin rendah", latar: "#f3c6c6", teks: "#7a1f1f", lebar: 126 },
+  { nama: "Teka-teki", arti: "Margin tinggi, kurang laris", latar: "#c4502b", teks: "#ffffff", lebar: 186 },
+  { nama: "Beban", arti: "Kurang laris, margin rendah", latar: "#776855", teks: "#ffffff", lebar: 126 },
 ];
 
 export default function GambarOg() {
@@ -52,7 +52,7 @@ export default function GambarOg() {
             >
               <div style={{ width: 12, height: 22, borderRadius: 4, backgroundColor: "#e3a72f" }} />
               <div style={{ width: 12, height: 36, borderRadius: 4, backgroundColor: "#fff8ee" }} />
-              <div style={{ width: 12, height: 52, borderRadius: 4, backgroundColor: "#e07b39" }} />
+              <div style={{ width: 12, height: 52, borderRadius: 4, backgroundColor: "#c4502b" }} />
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div style={{ fontSize: 52, fontWeight: 700, color: "#1e4d3b", lineHeight: 1.05 }}>
@@ -104,7 +104,7 @@ export default function GambarOg() {
               flexDirection: "column",
               backgroundColor: "#fffdf8",
               border: "2px solid #eadbc8",
-              borderRadius: 32,
+              borderRadius: 20,
               padding: "36px 38px",
               boxShadow: "0 18px 40px rgba(43,33,24,0.12)",
             }}
@@ -132,7 +132,7 @@ export default function GambarOg() {
                       fontSize: 24,
                       fontWeight: 700,
                       fontFamily: "Arial, sans-serif",
-                      borderRadius: 999,
+                      borderRadius: 8,
                       padding: "6px 20px",
                     }}
                   >

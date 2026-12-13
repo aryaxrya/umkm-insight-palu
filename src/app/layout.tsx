@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main className="flex-1">{children}</main>
         <footer className="no-print border-t border-garis bg-krem-gelap">
           <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-tinta-lembut sm:px-6">
-            <p className="font-display text-base font-bold text-hijau">
+            <p className="font-display text-base font-semibold text-hijau">
               UMKM Insight Palu
             </p>
             <p className="mt-1 max-w-2xl">

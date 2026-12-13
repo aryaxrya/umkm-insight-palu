@@ -13,6 +13,7 @@ const MENU = [
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
+      {/* Tiga batang porsi menu: kunyit, krem, terracotta di atas hijau. */}
       <svg
         width="36"
         height="36"
@@ -20,25 +21,13 @@ export function Logo() {
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="64" height="64" rx="14" fill="#1e4d3b" />
-        <path
-          d="M14 44 L26 30 L34 36 L50 18"
-          fill="none"
-          stroke="#e3a72f"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="50" cy="18" r="5" fill="#c4502b" />
-        <path
-          d="M14 52 H50"
-          stroke="#fff8ee"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
+        <rect width="64" height="64" rx="12" fill="#1e4d3b" />
+        <rect x="14" y="36" width="8" height="14" rx="2" fill="#e3a72f" />
+        <rect x="28" y="26" width="8" height="24" rx="2" fill="#fff8ee" />
+        <rect x="42" y="14" width="8" height="36" rx="2" fill="#c4502b" />
       </svg>
       <span className="leading-tight">
-        <span className="font-display block text-lg font-bold text-hijau">
+        <span className="font-display block text-lg font-semibold text-hijau">
           UMKM Insight Palu
         </span>
         <span className="block text-xs text-tinta-lembut">
@@ -68,10 +57,10 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={aktif ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`rounded-lg px-3.5 py-2 text-sm transition-colors ${
                   aktif
-                    ? "bg-hijau text-krem"
-                    : "text-tinta hover:bg-krem-gelap"
+                    ? "font-semibold text-hijau underline decoration-kunyit decoration-[3px] underline-offset-8"
+                    : "font-medium text-tinta-lembut hover:text-tinta"
                 }`}
               >
                 {item.label}
@@ -80,7 +69,7 @@ export default function Header() {
           })}
           <Link
             href="/analisis"
-            className="tombol ml-2 rounded-full bg-terracotta px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-terracotta-gelap"
+            className="tombol ml-3 rounded-lg bg-terracotta px-4 py-2 text-sm font-semibold text-white hover:bg-terracotta-gelap"
           >
             Coba data contoh
           </Link>
@@ -92,7 +81,7 @@ export default function Header() {
           aria-expanded={menuTerbuka}
           aria-controls="menu-mobile"
           aria-label={menuTerbuka ? "Tutup menu" : "Buka menu"}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-garis bg-kartu text-hijau md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-lg border border-garis bg-kartu text-hijau md:hidden"
         >
           <svg
             width="22"
@@ -100,7 +89,7 @@ export default function Header() {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.2"
+            strokeWidth="1.8"
             strokeLinecap="round"
             aria-hidden="true"
           >
@@ -135,10 +124,10 @@ export default function Header() {
                     href={item.href}
                     aria-current={aktif ? "page" : undefined}
                     onClick={() => setMenuTerbuka(false)}
-                    className={`block rounded-xl px-4 py-3 text-base font-semibold ${
+                    className={`block rounded-lg px-4 py-3 text-base ${
                       aktif
-                        ? "bg-hijau text-krem"
-                        : "bg-kartu text-tinta border border-garis"
+                        ? "bg-krem-gelap font-semibold text-hijau"
+                        : "font-medium text-tinta hover:bg-krem-gelap"
                     }`}
                   >
                     {item.label}
@@ -146,11 +135,11 @@ export default function Header() {
                 </li>
               );
             })}
-            <li>
+            <li className="pt-2">
               <Link
                 href="/analisis"
                 onClick={() => setMenuTerbuka(false)}
-                className="block rounded-xl bg-terracotta px-4 py-3 text-center text-base font-semibold text-white"
+                className="block rounded-lg bg-terracotta px-4 py-3 text-center text-base font-semibold text-white"
               >
                 Coba data contoh
               </Link>
